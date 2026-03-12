@@ -1,0 +1,19 @@
+# Build artifacts
+bin/
+obj/
+
+# Frontend dependencies
+node_modules/
+dist/
+
+# IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Local DB and logs
+*.db
+*.db-shm
+*.db-wal
+*.log

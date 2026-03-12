@@ -1,0 +1,398 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --orange: #ff7900;
+  --orange-soft: #ff9b3d;
+  --ink: #121212;
+  --ink-soft: #2a2a2a;
+  --white: #ffffff;
+  --mist: #f5f5f5;
+  --silver: #d8d8d8;
+  --border: #e7e7e7;
+  --danger: #d64545;
+  --shadow: 0 20px 36px -30px rgba(18, 18, 18, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 12%, rgba(255, 121, 0, 0.16), transparent 42%),
+    radial-gradient(circle at 85% 0%, rgba(0, 0, 0, 0.16), transparent 35%),
+    linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.tab,
+.primary-button,
+.ghost-button,
+.danger-button {
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+}
+
+#root {
+  padding: 2rem 1.25rem 3rem;
+}
+
+.shell {
+  margin: 0 auto;
+  width: min(1240px, 100%);
+  display: grid;
+  gap: 1.1rem;
+  animation: fade-up 420ms ease-out;
+}
+
+.hero {
+  background: linear-gradient(120deg, var(--ink) 0%, #1f1f1f 45%, #303030 100%);
+  color: var(--white);
+  border-radius: 20px;
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero h1 {
+  margin: 0.25rem 0;
+  font-size: clamp(1.15rem, 2vw, 1.65rem);
+}
+
+.subtitle {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.95rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--orange-soft);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--ink-soft);
+  text-transform: capitalize;
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+}
+
+.alert,
+.loading {
+  border-radius: 12px;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.92rem;
+}
+
+.alert {
+  background: #ffe8e8;
+  color: #8a2626;
+}
+
+.loading {
+  background: #fff4e7;
+  color: #744500;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.full-row {
+  grid-column: 1 / -1;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem;
+  box-shadow: 0 24px 32px -30px rgba(0, 0, 0, 0.35);
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(110px, 1fr));
+  gap: 0.75rem;
+}
+
+.metric-grid div {
+  background: var(--mist);
+  border-radius: 12px;
+  padding: 0.7rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.metric-grid strong {
+  color: var(--orange);
+  font-size: 1.25rem;
+}
+
+.metric-grid span {
+  color: #656565;
+  font-size: 0.83rem;
+}
+
+.kanban-grid {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.kanban-column {
+  background: var(--mist);
+  border-radius: 12px;
+  padding: 0.6rem;
+  min-height: 220px;
+}
+
+.kanban-column header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  margin-bottom: 0.55rem;
+}
+
+.kanban-cards {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.mini-task {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--orange);
+  border-radius: 9px;
+  background: var(--white);
+  padding: 0.45rem;
+}
+
+.mini-task h4 {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.mini-task p {
+  margin: 0.2rem 0 0;
+  color: #707070;
+  font-size: 0.74rem;
+}
+
+.list-stack {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.compact {
+  margin-top: 0.8rem;
+}
+
+.list-row {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.project-card,
+.task-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.8rem;
+  background: var(--white);
+  display: grid;
+  gap: 0.65rem;
+  animation: fade-up 260ms ease-out;
+}
+
+.pill {
+  margin: 0;
+  display: inline-flex;
+  border: 1px solid rgba(255, 121, 0, 0.22);
+  color: #9b4f00;
+  background: #fff3e6;
+  border-radius: 999px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.project-card h3,
+.task-card h3 {
+  margin: 0.1rem 0;
+  font-size: 0.95rem;
+}
+
+.project-card p,
+.task-card p {
+  margin: 0;
+  color: #666;
+  font-size: 0.86rem;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.meta-row span {
+  background: #f3f3f3;
+  color: #4f4f4f;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--silver);
+  border-radius: 10px;
+  padding: 0.58rem 0.65rem;
+  background: var(--white);
+  transition: border-color 120ms ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  gap: 0.55rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.primary-button {
+  background: var(--orange);
+  color: var(--white);
+}
+
+.ghost-button {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.danger-button {
+  background: #ffe4e4;
+  color: var(--danger);
+}
+
+.check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.check-row input {
+  width: auto;
+}
+
+@media (max-width: 1100px) {
+  .split,
+  .kanban-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
